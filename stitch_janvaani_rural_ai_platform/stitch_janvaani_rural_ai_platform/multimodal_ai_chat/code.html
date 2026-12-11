@@ -1,0 +1,196 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>JANVAANI 222 — Multimodal AI Chat</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#9E472D',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#B65B40',
+        'on-primary-container': '#FFFFFF',
+        'terracotta': '#B65B40',
+        'on-terracotta': '#030201',
+        'secondary': '#284F4C',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#D6E5E3',
+        'on-secondary-container': '#183331',
+        'background': '#FAF7F0',
+        'on-background': '#262521',
+        'surface': '#FAF7F0',
+        'on-surface': '#262521',
+        'surface-container-low': '#F3ECE0',
+        'surface-container': '#EDE3D3',
+        'surface-container-high': '#E5D9C6',
+        'surface-card': '#FFFDF8',
+        'on-surface-card': '#262521',
+        'on-surface-muted': '#59554C',
+        'outline': '#8C8476',
+        'outline-variant': '#DDD2C0',
+        'healthcare': '#EBC1AA',
+        'on-healthcare': '#262521',
+        'education': '#B3C8CE',
+        'on-education': '#262521',
+        'farming': '#BFC8A5',
+        'on-farming': '#262521',
+        'schemes': '#E5C579',
+        'on-schemes': '#262521',
+        'success': '#2D6A4F',
+        'on-success': '#FFFFFF',
+        'warning': '#9A6700',
+        'on-warning': '#FFFFFF',
+        'error': '#B3261E',
+        'on-error': '#FFFFFF',
+        'error-container': '#F9DEDC',
+        'on-error-container': '#410E0B',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '20px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        '2xl': '24px',
+        '3xl': '32px',
+        '4xl': '48px',
+      },
+      fontFamily: {
+        'display': ['"Manrope"', 'sans-serif'],
+        'headline': ['"Manrope"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.1px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '240ms',
+        'voice-pulse': '1400ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'voice-pulse': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'voice-pulse': 'ease-in-out',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@600;700&amp;family=Inter:wght@400;500;600&amp;family=Noto+Sans:wght@400;600&amp;family=JetBrains+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-background text-on-background font-body min-h-[884px]" data-stitch-vh="min-h-[884px]===min-h-screen">
+  <div class="max-w-[430px] mx-auto min-h-[884px] flex flex-col justify-between bg-background" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Header -->
+    <header class="px-xl pt-lg pb-md flex items-center justify-between bg-background border-b border-outline-variant sticky top-0 z-20">
+      <div class="flex items-center gap-sm">
+        <a href="#home" aria-label="Back to Home" class="inline-flex items-center justify-center w-[40px] h-[40px] rounded-full bg-surface-card border border-outline-variant text-on-surface-card">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">arrow_back</span>
+        </a>
+        <h1 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">JANVAANI Chat</h1>
+      </div>
+      <button type="button" class="inline-flex items-center gap-xs min-h-[40px] px-md rounded-full bg-primary text-on-primary font-label text-label-md">
+        <span class="material-symbols-outlined text-[18px]" aria-hidden="true">call</span>
+        <span data-design-text-token="label-md">222</span>
+      </button>
+    </header>
+
+    <!-- Conversation Stream -->
+    <main class="px-xl py-lg flex flex-col gap-md flex-1">
+      <!-- User Voice Note + Photo -->
+      <div class="self-end max-w-[82%] rounded-xl bg-secondary text-on-secondary p-md flex flex-col gap-xs">
+        <div class="flex items-center gap-xs">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">mic</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm">Voice • 0:08</span>
+        </div>
+        <p data-design-text-token="body-md" class="font-body text-body-md">“Yeh ration card update kaise hoga?”</p>
+      </div>
+
+      <!-- AI Pictorial Response with Audio -->
+      <div class="self-start max-w-[88%] rounded-xl bg-surface-card border border-outline-variant p-lg flex flex-col gap-md">
+        <div class="flex items-center justify-between">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-primary">JANVAANI Assistant</span>
+          <button type="button" class="inline-flex items-center gap-xs px-sm py-xs rounded-full bg-surface-container text-primary font-label text-label-sm">
+            <span class="material-symbols-outlined text-[16px]" aria-hidden="true">volume_up</span>
+            <span data-design-text-token="label-sm">Listen</span>
+          </button>
+        </div>
+        <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface text-pretty">
+          Bring your Aadhaar card and old ration card to the village Panchayat desk. I can check your eligibility right now.
+        </p>
+        <div class="flex flex-wrap gap-sm">
+          <button type="button" class="min-h-[40px] px-md rounded-full bg-schemes text-on-schemes font-label text-label-md">
+            <span data-design-text-token="label-md">Check Documents</span>
+          </button>
+        </div>
+      </div>
+    </main>
+
+    <!-- Multimodal Attachment Bar + Voice/Text Input -->
+    <footer class="bg-surface-card border-t border-outline-variant px-xl py-md flex flex-col gap-md">
+      <div class="grid grid-cols-4 gap-sm">
+        <button type="button" class="min-h-[48px] rounded-lg bg-surface-container text-on-surface flex flex-col items-center justify-center gap-xs py-xs">
+          <span class="material-symbols-outlined text-[20px] text-secondary" aria-hidden="true">photo_camera</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm">Camera</span>
+        </button>
+        <button type="button" class="min-h-[48px] rounded-lg bg-surface-container text-on-surface flex flex-col items-center justify-center gap-xs py-xs">
+          <span class="material-symbols-outlined text-[20px] text-secondary" aria-hidden="true">image</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm">Photo</span>
+        </button>
+        <button type="button" class="min-h-[48px] rounded-lg bg-surface-container text-on-surface flex flex-col items-center justify-center gap-xs py-xs">
+          <span class="material-symbols-outlined text-[20px] text-primary" aria-hidden="true">videocam</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm">Video</span>
+        </button>
+        <button type="button" class="min-h-[48px] rounded-lg bg-surface-container text-on-surface flex flex-col items-center justify-center gap-xs py-xs">
+          <span class="material-symbols-outlined text-[20px] text-on-surface" aria-hidden="true">description</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm">Doc</span>
+        </button>
+      </div>
+
+      <div class="flex items-center gap-sm">
+        <input type="text" placeholder="Type or tap mic..." aria-label="Message JANVAANI" class="flex-1 min-h-[48px] rounded-full bg-surface-container border border-outline-variant px-lg font-body text-body-md text-on-surface placeholder:text-on-surface-muted">
+        <button type="button" aria-label="Record voice message" class="w-[48px] h-[48px] rounded-full bg-primary text-on-primary flex items-center justify-center shrink-0">
+          <span class="material-symbols-outlined text-[24px]" aria-hidden="true">mic</span>
+        </button>
+      </div>
+    </footer>
+
+  </div>
+
+
+</body></html>

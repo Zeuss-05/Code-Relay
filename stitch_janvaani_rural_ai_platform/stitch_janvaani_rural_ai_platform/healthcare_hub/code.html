@@ -1,0 +1,263 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>JANVAANI 222 — Healthcare Hub</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#9E472D',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#B65B40',
+        'on-primary-container': '#FFFFFF',
+        'terracotta': '#B65B40',
+        'on-terracotta': '#030201',
+        'secondary': '#284F4C',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#D6E5E3',
+        'on-secondary-container': '#183331',
+        'background': '#FAF7F0',
+        'on-background': '#262521',
+        'surface': '#FAF7F0',
+        'on-surface': '#262521',
+        'surface-container-low': '#F3ECE0',
+        'surface-container': '#EDE3D3',
+        'surface-container-high': '#E5D9C6',
+        'surface-card': '#FFFDF8',
+        'on-surface-card': '#262521',
+        'on-surface-muted': '#59554C',
+        'outline': '#8C8476',
+        'outline-variant': '#DDD2C0',
+        'healthcare': '#EBC1AA',
+        'on-healthcare': '#262521',
+        'education': '#B3C8CE',
+        'on-education': '#262521',
+        'farming': '#BFC8A5',
+        'on-farming': '#262521',
+        'schemes': '#E5C579',
+        'on-schemes': '#262521',
+        'success': '#2D6A4F',
+        'on-success': '#FFFFFF',
+        'warning': '#9A6700',
+        'on-warning': '#FFFFFF',
+        'error': '#B3261E',
+        'on-error': '#FFFFFF',
+        'error-container': '#F9DEDC',
+        'on-error-container': '#410E0B',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '20px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        '2xl': '24px',
+        '3xl': '32px',
+        '4xl': '48px',
+      },
+      fontFamily: {
+        'display': ['"Manrope"', 'sans-serif'],
+        'headline': ['"Manrope"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.1px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '240ms',
+        'voice-pulse': '1400ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'voice-pulse': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'voice-pulse': 'ease-in-out',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@600;700&amp;family=Inter:wght@400;500;600&amp;family=Noto+Sans:wght@400;600&amp;family=JetBrains+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-background text-on-background font-body min-h-[884px]" data-stitch-vh="min-h-[884px]===min-h-screen">
+  <div class="max-w-[430px] mx-auto min-h-[884px] flex flex-col bg-background pb-[104px]" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Contextual Header -->
+    <header class="px-xl pt-lg pb-md flex items-center justify-between gap-sm sticky top-0 z-20 bg-background border-b border-outline-variant">
+      <div class="flex items-center gap-sm">
+        <a href="#home" aria-label="Back to Home" class="inline-flex items-center justify-center w-[40px] h-[40px] rounded-full bg-surface-card border border-outline-variant text-on-surface-card">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">arrow_back</span>
+        </a>
+        <h1 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Healthcare</h1>
+      </div>
+
+      <div class="flex items-center gap-xs">
+        <button type="button" aria-label="Listen to healthcare guide" class="inline-flex items-center justify-center w-[40px] h-[40px] rounded-full bg-surface-card border border-outline-variant text-primary">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">volume_up</span>
+        </button>
+        <button type="button" class="inline-flex items-center gap-xs min-h-[40px] px-md rounded-full bg-primary text-on-primary font-label text-label-md">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">call</span>
+          <span data-design-text-token="label-md">222</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="px-xl pt-lg flex flex-col gap-xl">
+
+      <!-- Safety & Emergency Banner -->
+      <section class="rounded-xl bg-healthcare text-on-healthcare p-lg flex flex-col gap-md border border-outline-variant/40">
+        <div class="flex items-start justify-between gap-md">
+          <div class="flex flex-col gap-xs">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-healthcare">AI Guidance Only</span>
+            <h2 data-design-text-token="title-lg" class="font-headline text-title-lg text-on-healthcare">Need urgent medical help?</h2>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-on-healthcare/85 text-pretty">
+              JANVAANI helps you understand symptoms, not replace a doctor.
+            </p>
+          </div>
+        </div>
+        <div class="grid grid-cols-2 gap-sm">
+          <button data-component-id="button-emergency" data-component-type="button" data-component-variant="destructive" type="button" class="min-h-[48px] px-sm rounded-md bg-error text-on-error flex items-center justify-center gap-xs font-label text-label-md">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">emergency</span>
+            <span data-design-text-token="label-md">Call 108</span>
+          </button>
+          <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="min-h-[48px] px-sm rounded-md bg-secondary text-on-secondary flex items-center justify-center gap-xs font-label text-label-md">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">support_agent</span>
+            <span data-design-text-token="label-md">ASHA / Doctor</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- Pictorial Healthcare Service Cards -->
+      <section aria-label="Healthcare services" class="grid grid-cols-2 gap-md items-stretch">
+        <a href="#mother-care" class="rounded-xl bg-surface-card text-on-surface-card border border-outline-variant p-md flex flex-col justify-between gap-sm min-h-[192px]">
+          <div class="w-full h-[120px] rounded-lg bg-healthcare/40 overflow-hidden">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrDzXLPeVGKWkaC1LaZ_SZyEBUEBgTLpLHgdq-vh25sCZpOEQ07_SUtHdRKKAWgZqkYvsZaYzQhyrfkGo7dRP3joeaoPsyFuQom1AA9xrY74Fw3TpQHXBh4tqYYURrg8d0tjDB5cS8J7Hd9GRdQBB-Z8_XrdtPeLnwgw6nX1xOzdJwgaoZVOTmQ9G9_6KeY-4_iXpy5-9lcRykyfUHMV0QUfWTZLbaRhAL0m7q9b3xdZE9AqzBaLSn2Dux1G" alt="Mother cradling her baby" class="w-full h-full object-cover">
+          </div>
+          <div class="flex items-center justify-between gap-xs">
+            <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface-card">Mother Care</h3>
+            <span class="material-symbols-outlined text-[18px] text-primary" aria-hidden="true">arrow_forward</span>
+          </div>
+        </a>
+
+        <a href="#vaccination" class="rounded-xl bg-surface-card text-on-surface-card border border-outline-variant p-md flex flex-col justify-between gap-sm min-h-[192px]">
+          <div class="w-full h-[120px] rounded-lg bg-healthcare/40 overflow-hidden">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrA5-Ec1zPUZm6pmIuL7jzTicPClZ-E4cUdnFVQnuXTrq4Mml335M-FX5ET3DTOGO3ih_PlXl5IWle6pYQy61fRc-1nFTyKtA3BYG92OawfNYyQ65VtK4F2jzFFhi3twpuQV2mzKDvUZquEJ_OYtFCpWMQc__qARCJ6jRzaVFH14ZktABThvX01e9FlQqbsPB8FlufE-JExrINMAataCH6R7mXXcharKEFWXgrfK2KSNwPvz8EtNQJTfEyeqhg" alt="ASHA worker with immunization card" class="w-full h-full object-cover">
+          </div>
+          <div class="flex items-center justify-between gap-xs">
+            <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface-card">Vaccination</h3>
+            <span class="material-symbols-outlined text-[18px] text-primary" aria-hidden="true">arrow_forward</span>
+          </div>
+        </a>
+
+        <a href="#fever" class="rounded-xl bg-surface-card text-on-surface-card border border-outline-variant p-md flex flex-col justify-between gap-sm min-h-[192px]">
+          <div class="w-full h-[120px] rounded-lg bg-healthcare/40 overflow-hidden">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrCs-yhxDAHeZQ8VL1zmiIo_aI5yv1S5GY261cQPzA8qqXofB_4wFwDR6Lu1ZI1a7nSNBEGGDpPIg8olvxdHDpdQQciAaDC3mJqeY2iOZeovE2I_K9vx4vA-sFuWK9K0BAArjSHf6CLCKHKkEnCLFia3l1R0fy7nfQs3xMmNJHAosG61uOaPxlJnULO82rnGWUm_KXmwzJJBvdePcA0m2-tmTceKcEIQi1Y6iVIPC3K4HbB09OPi3Xaqo36jXw" alt="Checking forehead temperature" class="w-full h-full object-cover">
+          </div>
+          <div class="flex items-center justify-between gap-xs">
+            <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface-card">Fever &amp; Pain</h3>
+            <span class="material-symbols-outlined text-[18px] text-primary" aria-hidden="true">arrow_forward</span>
+          </div>
+        </a>
+
+        <a href="#medicine" class="rounded-xl bg-surface-card text-on-surface-card border border-outline-variant p-md flex flex-col justify-between gap-sm min-h-[192px]">
+          <div class="w-full h-[120px] rounded-lg bg-healthcare/40 overflow-hidden">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrBCSf48HganADfWhw8n820WTcV6sCHkUD7vm6wneidKLFFBYeXixgHGXfCLsZamMmvgjGE-5KSMh_xRRdmS81DBGG7XPI4x1Dhlt2spZA0ZSJil22QaNzFf2eeXNdMMMGIIx1xJnAMejzpjySpVFtg5JTQC-wYWGxNJda1iXR6jOTA0mZFyyp9sWEWeRR_f03K1Aay1v8xlOcgxUXtXQznkgVj7aBFwFawPDWecyqOUM0Gq1t8JFpECqGPe8EYk" alt="Medicine strip with sun and moon dosage icons" class="w-full h-full object-cover">
+          </div>
+          <div class="flex items-center justify-between gap-xs">
+            <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface-card">Medicines</h3>
+            <span class="material-symbols-outlined text-[18px] text-primary" aria-hidden="true">arrow_forward</span>
+          </div>
+        </a>
+      </section>
+
+      <!-- Quick Health Tools -->
+      <section aria-label="More health tools" class="flex flex-col gap-sm">
+        <a href="#scan-report" class="min-h-[60px] rounded-xl bg-surface-card border border-outline-variant px-lg py-md flex items-center justify-between gap-md">
+          <div class="flex items-center gap-md">
+            <span class="w-[40px] h-[40px] rounded-full bg-healthcare text-primary flex items-center justify-center">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">document_scanner</span>
+            </span>
+            <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface-card">Scan Medical Report</span>
+          </div>
+          <span class="material-symbols-outlined text-[20px] text-on-surface-muted" aria-hidden="true">chevron_right</span>
+        </a>
+
+        <a href="#nearby-hospitals" class="min-h-[60px] rounded-xl bg-surface-card border border-outline-variant px-lg py-md flex items-center justify-between gap-md">
+          <div class="flex items-center gap-md">
+            <span class="w-[40px] h-[40px] rounded-full bg-secondary-container text-secondary flex items-center justify-center">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">local_hospital</span>
+            </span>
+            <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface-card">Nearby Hospitals &amp; PHC</span>
+          </div>
+          <span class="material-symbols-outlined text-[20px] text-on-surface-muted" aria-hidden="true">chevron_right</span>
+        </a>
+      </section>
+
+    </main>
+
+    <!-- Bottom Navigation (Identical Shell) -->
+    <nav aria-label="Primary navigation" class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[430px] bg-surface-card border-t border-outline-variant px-md py-sm z-30">
+      <div class="grid grid-cols-5 items-center">
+        <a href="#home" class="min-h-[48px] flex flex-col items-center justify-center gap-xs text-on-surface-muted">
+          <span class="material-symbols-outlined text-[24px]" aria-hidden="true">home</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm">Home</span>
+        </a>
+        <a href="#lens" class="min-h-[48px] flex flex-col items-center justify-center gap-xs text-on-surface-muted">
+          <span class="material-symbols-outlined text-[24px]" aria-hidden="true">center_focus_strong</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm">Lens</span>
+        </a>
+        <div class="flex justify-center">
+          <button type="button" aria-label="Speak to JANVAANI" class="w-[56px] h-[56px] -mt-4 rounded-full bg-primary text-on-primary flex items-center justify-center border-4 border-background">
+            <span class="material-symbols-outlined text-[28px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">mic</span>
+          </button>
+        </div>
+        <a href="#call" class="min-h-[48px] flex flex-col items-center justify-center gap-xs text-on-surface-muted">
+          <span class="material-symbols-outlined text-[24px]" aria-hidden="true">call</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm">Call 222</span>
+        </a>
+        <a href="#profile" class="min-h-[48px] flex flex-col items-center justify-center gap-xs text-on-surface-muted">
+          <span class="material-symbols-outlined text-[24px]" aria-hidden="true">person</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm">Profile</span>
+        </a>
+      </div>
+    </nav>
+
+  </div>
+
+
+</body></html>

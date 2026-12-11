@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GraamSetu – Prototype</title>
+<style>
+:root{--g:#1b7f3b;--g1:#0f5c2a;--g2:#e7f5ea;--o:#e8710a;--b:#1a5fb4;--r:#c0262d;--ink:#17201a;--mut:#667269;--bg:#f4f7f3;--card:#fff;--ln:#e3e9e2}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;font-family:Inter,system-ui,"Segoe UI","Noto Sans Devanagari",sans-serif;background:radial-gradient(circle at 20% 10%,#cfe8d3,#a9d1b0 40%,#7fb48a);display:flex;justify-content:center;align-items:center;gap:64px;min-height:100vh;color:var(--ink);padding:16px}
+.side{max-width:340px;color:#0b3a1a}.side h2{font-size:40px;line-height:1.05;margin:0 0 12px}.side p{font-size:16px;margin:0 0 18px;opacity:.85}
+.side ul{padding:0;list-style:none;display:grid;gap:8px;font-size:14px}.side li{background:#ffffffaa;border-radius:12px;padding:10px 14px;backdrop-filter:blur(6px)}
+@media(max-width:860px){.side{display:none}body{padding:0}.phone{border-radius:0!important;border:0!important;height:100vh!important;max-height:none!important;width:100%!important}}
+.phone{width:390px;height:800px;max-height:calc(100vh - 32px);background:var(--bg);border-radius:36px;box-shadow:0 30px 70px #0a3a1a55,0 0 0 9px #14201a;display:flex;flex-direction:column;overflow:hidden;position:relative}
+header{background:linear-gradient(135deg,var(--g1),var(--g));color:#fff;padding:14px 16px 16px;display:flex;justify-content:space-between;align-items:center;border-radius:0 0 22px 22px;box-shadow:0 4px 14px #0f5c2a44;z-index:2}
+header h1{font-size:19px;margin:0;letter-spacing:.2px}header small{display:block;opacity:.85;font-size:11px;margin-top:2px}
+select,button,input{font:inherit}
+select{border-radius:20px;border:1px solid #ffffff66;background:#ffffff22;color:#fff;padding:6px 10px;font-size:13px;cursor:pointer}select option{color:#000}
+nav{order:3;display:flex;background:#fff;border-top:1px solid var(--ln);padding:6px 6px 10px}
+nav button{flex:1;padding:6px 4px;border:0;background:none;font-size:11px;cursor:pointer;color:var(--mut);display:flex;flex-direction:column;align-items:center;gap:2px;border-radius:12px;transition:.2s}
+nav button span{font-size:20px;filter:grayscale(1);opacity:.7;transition:.2s}
+nav button.on{color:var(--g);font-weight:600;background:var(--g2)}nav button.on span{filter:none;opacity:1;transform:translateY(-1px) scale(1.1)}
+main{flex:1;overflow:auto;padding:14px;display:none;flex-direction:column;gap:12px;scroll-behavior:smooth}
+main.on{display:flex;animation:fi .25s}@keyframes fi{from{opacity:0;transform:translateY(6px)}}
+.hero h3{margin:2px 0 4px;font-size:20px}.hero p{margin:0 0 12px;color:var(--mut);font-size:13px}
+.doms{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.dom{border:0;border-radius:16px;padding:14px 12px;text-align:left;color:#fff;cursor:pointer;transition:.15s;box-shadow:0 4px 12px #0002}
+.dom:hover{transform:translateY(-2px)}.dom:active{transform:scale(.97)}
+.dom b{display:block;font-size:15px}.dom i{font-style:normal;font-size:11px;opacity:.9}.dom em{font-size:24px;font-style:normal;display:block;margin-bottom:6px}
+.dom.Education{background:linear-gradient(135deg,#1a5fb4,#3584e4)}.dom.Health{background:linear-gradient(135deg,#c0262d,#e5575d)}.dom.Agriculture{background:linear-gradient(135deg,#1b7f3b,#4caf62)}.dom.Schemes{background:linear-gradient(135deg,#e8710a,#f5a04a)}
+.lbl{font-size:11px;text-transform:uppercase;letter-spacing:.8px;color:var(--mut);font-weight:700;margin-top:4px}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chip{padding:8px 12px;border-radius:18px;background:#fff;font-size:12.5px;cursor:pointer;border:1px solid var(--ln);transition:.15s}.chip:hover{border-color:var(--g);background:var(--g2)}
+.msg{padding:11px 13px;border-radius:18px;max-width:88%;font-size:14px;line-height:1.45;white-space:pre-wrap;animation:pop .25s}
+@keyframes pop{from{opacity:0;transform:scale(.96) translateY(6px)}}
+.me{align-self:flex-end;background:var(--g);color:#fff;border-bottom-right-radius:5px}
+.bot{align-self:flex-start;background:#fff;border:1px solid var(--ln);border-bottom-left-radius:5px;box-shadow:0 1px 4px #0001}
+.tag{display:inline-block;font-size:10px;font-weight:700;color:#fff;border-radius:8px;padding:2px 8px;margin-bottom:5px;letter-spacing:.3px}
+.Education{background:var(--b)}.Health{background:var(--r)}.Agriculture{background:var(--g)}.Schemes{background:var(--o)}
+.src{font-size:11px;color:var(--mut);margin-top:6px;padding-top:6px;border-top:1px dashed var(--ln)}
+.dots{display:inline-flex;gap:4px;padding:4px 2px}.dots i{width:7px;height:7px;border-radius:50%;background:#9aa89d;animation:b 1s infinite}.dots i:nth-child(2){animation-delay:.15s}.dots i:nth-child(3){animation-delay:.3s}@keyframes b{50%{transform:translateY(-5px);background:var(--g)}}
+.row{display:flex;gap:8px;align-items:center}
+.bar{background:#fff;border:1px solid var(--ln);border-radius:28px;padding:6px;box-shadow:0 4px 16px #0001}
+.bar input{flex:1;padding:8px 6px;border:0;outline:0;background:none;min-width:0}
+.btn{border:0;border-radius:20px;padding:10px 16px;background:var(--g);color:#fff;cursor:pointer;font-size:13px;font-weight:600;transition:.15s}.btn:hover{filter:brightness(1.08)}.btn:active{transform:scale(.96)}
+.btn.sec{background:#eef2ee;color:var(--ink)}.btn.warn{background:var(--o)}
+.mic{width:44px;height:44px;border-radius:50%;padding:0;font-size:20px;flex:none;background:linear-gradient(135deg,var(--g),#2fa354)}
+.mic.rec{background:var(--r);animation:pl 1s infinite}@keyframes pl{0%{box-shadow:0 0 0 0 #c0262d88}100%{box-shadow:0 0 0 16px #c0262d00}}
+.photo{width:38px;height:38px;border-radius:50%;display:flex;align-items:center;justify-content:center;cursor:pointer;background:#eef2ee;flex:none}
+.card{background:#fff;border:1px solid var(--ln);border-radius:16px;padding:12px;font-size:13px;line-height:1.45}
+.mesh{position:relative;height:200px;background:#fff;border:1px solid var(--ln);border-radius:16px;overflow:hidden}
+.mesh svg{position:absolute;inset:0;width:100%;height:100%}.mesh line{stroke:#cdd6cd;stroke-width:3;stroke-dasharray:6 6}
+.mesh line.act{stroke:var(--g);animation:dash .6s linear infinite}@keyframes dash{to{stroke-dashoffset:-12}}
+.tower{position:absolute;right:10px;bottom:8px;font-size:11px;color:var(--mut)}
+.node{position:absolute;width:52px;height:52px;border-radius:50%;background:#fff;border:3px solid #9aa89d;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:15px;transition:.4s;z-index:1}
+.node.has{border-color:var(--g);background:var(--g2);box-shadow:0 0 0 8px #1b7f3b22}
+.node small{position:absolute;top:56px;font-size:10px;font-weight:500;white-space:nowrap;color:var(--mut)}
+.steps{display:flex;gap:6px}.steps div{flex:1;height:5px;border-radius:3px;background:var(--ln);transition:.4s}.steps div.on{background:var(--g)}
+.sms{background:#10170f;color:#8dff6a;font-family:ui-monospace,Consolas,monospace;font-size:12.5px;border-radius:16px;padding:14px;min-height:220px;white-space:pre-wrap;box-shadow:inset 0 0 30px #000a;line-height:1.5}
+.log{font-size:12px;color:var(--mut);display:grid;gap:4px}.log div{background:#fff;border-left:3px solid var(--g);border-radius:6px;padding:5px 8px;animation:pop .3s}
+#sms{flex:1;padding:10px 12px;border:1px solid var(--ln);border-radius:20px;min-width:0}
+</style>
+</head>
+<body>
+<div class="phone">
+ <header><div><h1>🌾 GraamSetu</h1><small>Voice-first AI for the village</small></div>
+  <select id="lang"><option value="hi-IN">हिन्दी</option><option value="mr-IN">मराठी</option><option value="en-IN">English</option></select></header>
+ <nav><button data-t="ask" class="on">Ask</button><button data-t="mesh">Village Alerts</button><button data-t="phone">Basic Phone</button></nav>
+
+ <main id="ask" class="on">
+  <div class="chips" id="chips"></div>
+  <div id="chat" style="display:flex;flex-direction:column;gap:8px"></div>
+  <div id="after" class="row" style="display:none;flex-wrap:wrap">
+   <button class="btn warn" id="human">👨‍⚕️ Not satisfied? Human expert</button>
+   <button class="btn sec" id="callback">📞 Call me back</button>
+  </div>
+  <div style="flex:1"></div>
+  <div class="row" style="align-items:center">
+   <button class="btn mic" id="mic" title="Speak">🎤</button>
+   <input id="q" placeholder="Speak or type…">
+   <button class="btn" id="send">Ask</button>
+   <label class="btn sec" title="Crop photo">📷<input type="file" accept="image/*" id="photo" hidden></label>
+  </div>
+ </main>
+
+ <main id="mesh">
+  <div class="card"><b>No signal? Alerts still hop phone-to-phone.</b><br>Phone A has a signed alert. Toggle signal and send.</div>
+  <div class="mesh" id="meshbox">
+   <div class="node" id="nA" style="left:20px;top:20px">A<small>no signal</small></div>
+   <div class="node off" id="nB" style="left:170px;top:90px">B<small>no signal</small></div>
+   <div class="node off" id="nC" style="right:20px;top:20px">C<small>has signal</small></div>
+  </div>
+  <div class="row"><button class="btn" id="hop">📡 Send alert over Bluetooth</button><button class="btn sec" id="rst">Reset</button></div>
+  <div class="log" id="mlog"></div>
+  <div class="card" id="srv">🖥 Server: <span id="srvs">idle</span></div>
+ </main>
+
+ <main id="phone">
+  <div class="card"><b>No internet? Use any basic phone.</b> Send an SMS or give a missed call.</div>
+  <div class="row"><input id="sms" value="SEHAT" style="flex:1;padding:8px;border:1px solid #ccc;border-radius:8px"><button class="btn" id="smsb">Send SMS</button><button class="btn sec" id="miss">Missed call</button></div>
+  <div class="sms" id="smsout">Keywords: SEHAT (health), SHIKSHA (education), KHETI (farming), YOJANA (schemes)</div>
+ </main>
+</div>
+
+<script>
+const $=s=>document.querySelector(s), chat=$('#chat');
+const L={'hi-IN':'हिन्दी','mr-IN':'मराठी','en-IN':'English'};
+// --- Domain agents (canned, keyword-routed) ---
+const AG={
+ Health:{k:/fever|cough|pain|headache|chest|rash|bukhar|khansi|dard|sir|बुखार|खांसी|दर्द|सिर|ताप|खोकला|वेदना|health|sehat|सेहत/i,
+  a:{en:"Fever + cough for 3+ days may be a respiratory infection (ICD-10 J06.9). See a General Physician. Drink fluids, rest. Go to a doctor at once if breathing is hard.\n📍 Nearest: Rural PHC, 2.4 km (Dr. Patil, 10am–4pm)",
+     hi:"3 दिन से ज़्यादा बुखार-खांसी श्वसन संक्रमण हो सकता है (ICD-10 J06.9)। सामान्य चिकित्सक से मिलें। पानी पिएँ, आराम करें। सांस लेने में तकलीफ़ हो तो तुरंत डॉक्टर के पास जाएँ।\n📍 नज़दीकी: ग्रामीण PHC, 2.4 किमी (डॉ. पाटिल, 10–4)",
+     mr:"३ दिवसांपेक्षा जास्त ताप-खोकला हा श्वसन संसर्ग असू शकतो (ICD-10 J06.9). सामान्य वैद्यांना भेटा. पाणी प्या, विश्रांती घ्या. श्वास घेण्यास त्रास झाल्यास त्वरित डॉक्टरांकडे जा.\n📍 जवळचे: ग्रामीण PHC, २.४ किमी"},
+  s:"WHO ICD-10 · NHM PHC directory"},
+ Agriculture:{k:/crop|wheat|rice|leaf|pest|soil|fasal|kheti|patta|फसल|खेती|गेहूं|धान|पत्ती|कीट|पीक|शेती|पान|kheti/i,
+  a:{en:"Yellow leaf spots on wheat often mean rust. Spray Propiconazole 25% EC (1 ml/litre) in the evening. Avoid excess nitrogen. Re-check in 7 days.",
+     hi:"गेहूं की पत्तियों पर पीले धब्बे अक्सर रतुआ रोग होते हैं। शाम को प्रोपिकोनाज़ोल 25% EC (1 मिली/लीटर) छिड़कें। ज़्यादा यूरिया न डालें। 7 दिन में दोबारा जाँचें।",
+     mr:"गव्हाच्या पानांवरील पिवळे डाग बहुधा तांबेरा रोग असतो. संध्याकाळी प्रोपिकोनाझोल २५% EC (१ मिली/लि) फवारा. जास्त युरिया टाळा. ७ दिवसांनी पुन्हा तपासा."},
+  s:"ICAR advisories · KVK"},
+ Education:{k:/math|science|learn|study|homework|read|fraction|exam|paddhai|ganit|गणित|पढ़ाई|विज्ञान|पढ़|सीख|अभ्यास|शिक्षा|शिक्षण|शिकवा|अभ्यास|shiksha/i,
+  a:{en:"A fraction is a part of a whole. 1/2 means 1 of 2 equal parts. Try: cut a roti into 4 equal pieces; eating 1 piece = 1/4.\n🗺 Your roadmap: Fractions → Decimals → Percentages (3 short lessons).",
+     hi:"भिन्न किसी पूरे का एक हिस्सा है। 1/2 यानी 2 बराबर भागों में से 1। रोटी के 4 बराबर टुकड़े करें; 1 टुकड़ा खाया = 1/4।\n🗺 आपका रोडमैप: भिन्न → दशमलव → प्रतिशत।",
+     mr:"अपूर्णांक म्हणजे पूर्णाचा एक भाग. १/२ म्हणजे २ समान भागांपैकी १. भाकरीचे ४ समान तुकडे करा; १ खाल्ला = १/४.\n🗺 तुमचा रोडमॅप: अपूर्णांक → दशांश → टक्केवारी."},
+  s:"NCERT Class 5 Maths"},
+ Schemes:{k:/scheme|yojana|subsidy|loan|pension|card|योजना|सब्सिडी|कर्ज|पेंशन|कार्ड|योजने|yojna/i,
+  a:{en:"PM-KISAN: ₹6,000/year in 3 instalments for small farmers. Needs Aadhaar + land record + bank account. Apply at your CSC or pmkisan.gov.in.",
+     hi:"पीएम-किसान: छोटे किसानों को ₹6,000/वर्ष, 3 किस्तों में। आधार, ज़मीन का रिकॉर्ड और बैंक खाता चाहिए। नज़दीकी CSC पर आवेदन करें।",
+     mr:"पीएम-किसान: लहान शेतकऱ्यांना ₹६,०००/वर्ष, ३ हप्त्यांत. आधार, जमीन नोंद आणि बँक खाते लागते. जवळच्या CSC मध्ये अर्ज करा."},
+  s:"myScheme.gov.in"}
+};
+const SAMPLES={'hi-IN':['मुझे 3 दिन से बुखार और खांसी है','गेहूं की पत्ती पर पीले धब्बे हैं','भिन्न क्या होता है?','किसान योजना बताओ'],
+ 'mr-IN':['मला ३ दिवस ताप आणि खोकला आहे','गव्हाच्या पानावर पिवळे डाग','अपूर्णांक म्हणजे काय?','शेतकरी योजना सांगा'],
+ 'en-IN':['I have fever and cough for 3 days','Yellow spots on wheat leaf','What is a fraction?','Tell me a farmer scheme']};
+const lang=()=>$('#lang').value, lk=()=>lang().slice(0,2);
+function route(t){for(const d of ['Health','Agriculture','Schemes','Education'])if(AG[d].k.test(t))return d;return null}
+function add(cls,html){const d=document.createElement('div');d.className='msg '+cls;d.innerHTML=html;chat.appendChild(d);d.scrollIntoView({block:'end'});return d}
+const esc=s=>s.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+function speak(t){if(!('speechSynthesis' in window))return;const u=new SpeechSynthesisUtterance(t);u.lang=lang();speechSynthesis.cancel();speechSynthesis.speak(u)}
+function reply(domain,text){
+ add('bot',`<span class="tag ${domain}">${domain} agent</span><br>${esc(text)}<div class="src">Source: ${AG[domain].s} · ✔ verified</div>`);
+ speak(text);$('#after').style.display='flex'}
+function ask(t){
+ t=t.trim();if(!t)return;$('#q').value='';add('me',esc(t));
+ const d=route(t);
+ if(!d){add('bot','Could not tell the topic. Try asking about health, farming, studies or schemes.');return}
+ reply(d,AG[d].a[lk()]||AG[d].a.en)}
+function chips(){$('#chips').innerHTML='';SAMPLES[lang()].forEach(s=>{const c=document.createElement('span');c.className='chip';c.textContent=s;c.onclick=()=>ask(s);$('#chips').appendChild(c)})}
+$('#lang').onchange=chips;chips();
+$('#send').onclick=()=>ask($('#q').value);$('#q').onkeydown=e=>{if(e.key==='Enter')ask($('#q').value)};
+// voice in
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+$('#mic').onclick=()=>{
+ if(!SR){add('bot','Voice input not supported in this browser (use Chrome). Type instead.');return}
+ const r=new SR();r.lang=lang();$('#mic').classList.add('rec');
+ r.onresult=e=>ask(e.results[0][0].transcript);r.onend=r.onerror=()=>$('#mic').classList.remove('rec');r.start()};
+// crop photo
+$('#photo').onchange=e=>{if(!e.target.files[0])return;const u=URL.createObjectURL(e.target.files[0]);
+ add('me',`<img src="${u}" style="max-width:180px;border-radius:8px">`);
+ setTimeout(()=>reply('Agriculture',({en:"Crop photo check: 82% match for Leaf Rust (moderate). "+AG.Agriculture.a.en,hi:"फसल फोटो जाँच: पत्ती रतुआ (मध्यम) की 82% संभावना। "+AG.Agriculture.a.hi,mr:"पीक फोटो तपासणी: तांबेरा (मध्यम) ८२% शक्यता. "+AG.Agriculture.a.mr})[lk()]),700)};
+// escalation
+$('#human').onclick=()=>{add('bot','👨‍⚕️ Human expert request sent. A '+'verified expert joins this chat in ~5 min. Your question and the AI answer are shared with them.')};
+$('#callback').onclick=()=>{add('bot','📞 AI agent will call you back in about a minute on your registered number. A short SMS summary follows.')};
+// tabs
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{
+ document.querySelectorAll('nav button,main').forEach(x=>x.classList.remove('on'));b.classList.add('on');$('#'+b.dataset.t).classList.add('on')});
+// mesh sim
+const ml=m=>{const d=document.createElement('div');d.textContent=m;$('#mlog').prepend(d)};
+function rst(){$('#mlog').innerHTML='';['A','B','C'].forEach(n=>$('#n'+n).classList.remove('has'));$('#nA').classList.add('has');$('#srvs').textContent='idle';busy=false}
+let busy=false;rst();$('#rst').onclick=rst;
+$('#hop').onclick=()=>{if(busy)return;busy=true;
+ ml('A → B: "Flood alert, move to school" (signed, Bluetooth)');
+ setTimeout(()=>{$('#nB').classList.add('has');ml('B → C: relayed (hop 2, dedupe id #4821)')},900);
+ setTimeout(()=>{$('#nC').classList.add('has');ml('C gets signal, uploads queued alert')},1800);
+ setTimeout(()=>{$('#srvs').textContent='signature OK · duplicates removed';ml('Server verified sender')},2600);
+ setTimeout(()=>{$('#srvs').textContent='SMS broadcast to 1,240 registered numbers ✔';ml('SMS sent to whole village, no app needed. Official SMS also shared back into the mesh.')},3500)};
+// basic phone sim
+const SMS={SEHAT:'Health',SHIKSHA:'Education',KHETI:'Agriculture',YOJANA:'Schemes'};
+const out=m=>$('#smsout').textContent+='\n'+m;
+function agentCall(d,from){
+ out(`> ${from}\n[AI calling you back in 1 min…]`);
+ setTimeout(()=>{out(`☎ ${d} agent: `+AG[d].a[lk()].split('\n')[0]);setTimeout(()=>out(`SMS: GraamSetu ${d} summary sent ✔`),900)},1200)}
+$('#smsb').onclick=()=>{$('#smsout').textContent='';const d=SMS[$('#sms').value.trim().toUpperCase()];d?agentCall(d,'SMS '+$('#sms').value):out('Unknown keyword. Try SEHAT, SHIKSHA, KHETI, YOJANA.')};
+$('#miss').onclick=()=>{$('#smsout').textContent='';agentCall('Health','Missed call (menu: health agent)')};
+</script>
+</body>
+</html>

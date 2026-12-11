@@ -1,0 +1,178 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>JANVAANI 222 — Lens Analysis Results</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#9E472D',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#B65B40',
+        'on-primary-container': '#FFFFFF',
+        'terracotta': '#B65B40',
+        'on-terracotta': '#030201',
+        'secondary': '#284F4C',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#D6E5E3',
+        'on-secondary-container': '#183331',
+        'background': '#FAF7F0',
+        'on-background': '#262521',
+        'surface': '#FAF7F0',
+        'on-surface': '#262521',
+        'surface-container-low': '#F3ECE0',
+        'surface-container': '#EDE3D3',
+        'surface-container-high': '#E5D9C6',
+        'surface-card': '#FFFDF8',
+        'on-surface-card': '#262521',
+        'on-surface-muted': '#59554C',
+        'outline': '#8C8476',
+        'outline-variant': '#DDD2C0',
+        'healthcare': '#EBC1AA',
+        'on-healthcare': '#262521',
+        'education': '#B3C8CE',
+        'on-education': '#262521',
+        'farming': '#BFC8A5',
+        'on-farming': '#262521',
+        'schemes': '#E5C579',
+        'on-schemes': '#262521',
+        'success': '#2D6A4F',
+        'on-success': '#FFFFFF',
+        'warning': '#9A6700',
+        'on-warning': '#FFFFFF',
+        'error': '#B3261E',
+        'on-error': '#FFFFFF',
+        'error-container': '#F9DEDC',
+        'on-error-container': '#410E0B',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '20px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        '2xl': '24px',
+        '3xl': '32px',
+        '4xl': '48px',
+      },
+      fontFamily: {
+        'display': ['"Manrope"', 'sans-serif'],
+        'headline': ['"Manrope"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.1px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '240ms',
+        'voice-pulse': '1400ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'voice-pulse': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'voice-pulse': 'ease-in-out',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@600;700&amp;family=Inter:wght@400;500;600&amp;family=Noto+Sans:wght@400;600&amp;family=JetBrains+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-background text-on-background font-body min-h-[884px]" data-stitch-vh="min-h-[884px]===min-h-screen">
+  <div class="max-w-[430px] mx-auto min-h-[884px] flex flex-col justify-between bg-background px-xl py-lg gap-lg" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <header class="flex items-center justify-between">
+      <div class="flex items-center gap-sm">
+        <a href="#lens" aria-label="Retake photo" class="inline-flex items-center justify-center w-[44px] h-[44px] rounded-full bg-surface-card border border-outline-variant text-on-surface-card">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">arrow_back</span>
+        </a>
+        <h1 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Scan Result</h1>
+      </div>
+      <button type="button" class="inline-flex items-center gap-xs min-h-[44px] px-md rounded-full bg-primary text-on-primary">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">volume_up</span>
+        <span data-design-text-token="label-md" class="font-label text-label-md">Listen</span>
+      </button>
+    </header>
+
+    <main class="flex flex-col gap-lg">
+      <!-- Scanned Image Preview -->
+      <div class="rounded-xl bg-surface-card border border-outline-variant p-sm overflow-hidden">
+        <img src="https://lh3.googleusercontent.com/aida/ALJJyrBxpPQ6rDuuNo-ZbntDIUzDTN37rSjWn_M0PzG47RqPb1TUegxF5g51s3ACBUXdxbJ5o9vH8xX1ASbksW6-TaFYXT4OvJMW0kujOSBVKV666FqfYH4NCcBqv-mrmqzt8tw_q6b0sn-XIkaU4owTPQ7fNCF2sHCTyHTJ8PvjqbO5l3qK_uAPHaqSPe-mHUJ1Dm9AFvYG4rs7_0AGFJYFM65judfxcuJs5qyNyNQfzxZUAd2T_oxkvEskMUP5YTsF7NW0rEY" alt="Cotton leaf blight visual guide" class="w-full h-[180px] object-cover rounded-lg">
+      </div>
+
+      <!-- Result Card -->
+      <section class="rounded-xl bg-farming text-on-farming p-lg flex flex-col gap-sm">
+        <div class="flex items-center justify-between">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-secondary">Detected: Cotton Leaf</span>
+          <span data-design-text-token="label-sm" class="px-sm py-xs rounded-full bg-surface-card text-on-surface font-label text-label-sm">Early Stage</span>
+        </div>
+        <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-farming">Alternaria Leaf Spot</h2>
+        <p data-design-text-token="body-md" class="font-body text-body-md text-on-farming/90 text-pretty">
+          Remove heavily spotted lower leaves and spray copper oxychloride in the evening.
+        </p>
+      </section>
+
+      <!-- Actionable Steps -->
+      <section class="rounded-xl bg-surface-card border border-outline-variant p-lg flex flex-col gap-md">
+        <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">What to do today</h3>
+        <div class="flex items-center gap-md">
+          <span class="w-[32px] h-[32px] rounded-full bg-surface-container text-secondary flex items-center justify-center font-mono text-label-md">1</span>
+          <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface">Avoid overhead watering for 3 days</span>
+        </div>
+        <div class="flex items-center gap-md">
+          <span class="w-[32px] h-[32px] rounded-full bg-surface-container text-secondary flex items-center justify-center font-mono text-label-md">2</span>
+          <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface">Ask local Krishi Kendra for safe spray</span>
+        </div>
+      </section>
+    </main>
+
+    <footer class="grid grid-cols-2 gap-md pb-md">
+      <button type="button" class="min-h-[52px] rounded-xl bg-surface-container text-on-surface font-label text-label-lg flex items-center justify-center gap-xs">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">mic</span>
+        <span data-design-text-token="label-lg">Ask Follow-up</span>
+      </button>
+      <button type="button" class="min-h-[52px] rounded-xl bg-secondary text-on-secondary font-label text-label-lg flex items-center justify-center gap-xs">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">support_agent</span>
+        <span data-design-text-token="label-lg">Agri Expert</span>
+      </button>
+    </footer>
+
+  </div>
+
+
+</body></html>
